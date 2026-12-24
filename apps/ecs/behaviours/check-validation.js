@@ -22,6 +22,9 @@ module.exports = superclass => class extends superclass {
 
     if(key === 'before-1988-worker-dob') {
       const workerDob = req.form.values[key];
+      if (!validators.required(workerDob)) {
+        return validationErrorFunc('required');
+      }
       if (!validators.date(workerDob)) {
         return validationErrorFunc('date');
       }
